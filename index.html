@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心动空间 - 异地的专属私密小窝</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 30%, #E6F3FF 60%, #FFF8DC 100%); min-height: 100vh; overflow-x: hidden; }
+        .header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 20px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .logo { font-size: 1.8rem; }
+        .header-title { font-size: 1.3rem; color: #FF6B9D; font-weight: bold; }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .qq-badge { background: linear-gradient(135deg, #FF6B9D, #FF8A80); color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
+        .days-counter { background: rgba(255,107,157,0.1); padding: 8px 16px; border-radius: 20px; color: #FF6B9D; font-weight: bold; }
+        .main-container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        .slogan { text-align: center; padding: 15px; font-size: 1.1rem; color: #FF6B9D; font-weight: bold; text-shadow: 0 0 10px rgba(255,107,157,0.3); }
+        .room-scene { position: relative; width: 100%; height: 450px; background: linear-gradient(180deg, #FFF8E7, #FFE4C4); border-radius: 30px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.15); margin-bottom: 20px; }
+        .room-wall { position: absolute; top: 0; left: 0; right: 0; height: 55%; background: linear-gradient(180deg, #FFEFD5, #FFE4B5); }
+        .window { position: absolute; top: 25px; left: 50%; transform: translateX(-50%); width: 140px; height: 110px; background: linear-gradient(180deg, #87CEEB, #B0E0E6); border: 12px solid #8B4513; border-radius: 8px; box-shadow: inset 0 0 30px rgba(255,255,255,0.5); }
+        .window::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #8B4513; }
+        .window::after { content: ''; position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; height: 4px; background: #8B4513; }
+        .curtain { position: absolute; top: 15px; width: 35px; height: 130px; background: linear-gradient(180deg, #FFB6C1, #FFC0CB); border-radius: 5px; }
+        .curtain.left { left: calc(50% - 105px); }
+        .curtain.right { right: calc(50% - 105px); }
+        .floor { position: absolute; bottom: 0; left: 0; right: 0; height: 45%; background: linear-gradient(180deg, #DEB887, #D2B48C); }
+        .floor-pattern { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(90deg, #C4A574 0px, #C4A574 60px, #DEB887 60px, #DEB887 120px); }
+        .rug { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); width: 280px; height: 90px; background: linear-gradient(135deg, #FFB6C1, #FFC0CB 50%, #FFD1DC); border-radius: 10px; border: 4px solid #FF69B4; opacity: 0.8; }
+        .decoration { position: absolute; cursor: pointer; transition: transform 0.3s; z-index: 5; }
+        .decoration:hover { transform: scale(1.1); }
+        .plant { bottom: 115px; left: 40px; font-size: 3.5rem; }
+        .lamp { bottom: 115px; right: 40px; font-size: 3rem; }
+        .photo-frame { top: 55px; left: 70px; width: 55px; height: 55px; background: #8B4513; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+        .bookshelf { top: 35px; right: 90px; font-size: 2.5rem; }
+        .room-name-edit { position: absolute; top: 75px; left: 50%; transform: translateX(-50%); z-index: 20; }
+        .room-name { background: rgba(255,255,255,0.9); padding: 8px 20px; border-radius: 18px; font-size: 1rem; color: #FF6B9D; font-weight: bold; border: 2px dashed #FFB6C1; }
+        .characters-area { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 15px; z-index: 10; }
+        .character { position: relative; cursor: pointer; }
+        .character-body { position: relative; width: 70px; height: 110px; }
+        .char-head { width: 55px; height: 55px; background: linear-gradient(180deg, #FFE4C4, #FFDAB9); border-radius: 50%; position: absolute; top: 0; left: 50%; transform: translateX(-50%); border: 2px solid rgba(0,0,0,0.1); }
+        .char-hair { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); }
+        .char-hair.boy::before { content: ''; display: block; width: 58px; height: 30px; background: #2C1810; border-radius: 30px 30px 0 0; position: absolute; }
+        .char-hair.girl::before { content: ''; display: block; width: 62px; height: 40px; background: #5C4033; border-radius: 35px 35px 0 0; position: absolute; }
+        .char-hair.girl::after { content: ''; display: block; width: 16px; height: 50px; background: #5C4033; position: absolute; top: 18px; left: -3px; border-radius: 0 0 8px 8px; }
+        .char-eyes { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+        .char-eye { width: 8px; height: 8px; background: #333; border-radius: 50%; animation: blink 4s infinite; }
+        @keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+        .char-mouth { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: 10px; height: 5px; border-bottom: 2px solid #E57373; border-radius: 0 0 6px 6px; }
+        .char-blush { position: absolute; top: 26px; width: 8px; height: 5px; background: rgba(255,107,157,0.5); border-radius: 50%; }
+        .char-blush.left { left: 4px; }
+        .char-blush.right { right: 4px; }
+        .char-torso { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); width: 45px; height: 45px; border-radius: 22px 22px 12px 12px; transition: background 0.3s; }
+        .char-outfit.blue { background: linear-gradient(180deg, #6BA3FF, #4A8AE8); }
+        .char-outfit.pink { background: linear-gradient(180deg, #FF6B9D, #E84A7F); }
+        .char-outfit.green { background: linear-gradient(180deg, #81C784, #66BB6A); }
+        .char-outfit.purple { background: linear-gradient(180deg, #BA68C8, #AB47BC); }
+        .char-outfit.orange { background: linear-gradient(180deg, #FFB74D, #FFA726); }
+        .char-hand { position: absolute; top: 65px; width: 12px; height: 12px; background: #FFE4C4; border-radius: 50%; }
+        .char-hand.left { left: 0; }
+        .char-hand.right { right: 0; }
+        .char-feet { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+        .char-foot { width: 15px; height: 8px; background: #333; border-radius: 4px 4px 6px 6px; }
+        .status-bubble { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); background: white; padding: 5px 10px; border-radius: 12px; font-size: 0.75rem; color: #333; box-shadow: 0 2px 8px rgba(0,0,0,0.1); white-space: nowrap; opacity: 0; transition: opacity 0.3s; z-index: 15; }
+        .status-bubble.show { opacity: 1; }
+        .status-bubble::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid white; }
+        .status-selector { position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 180px; }
+        .status-btn { padding: 4px 8px; background: rgba(255,255,255,0.9); border: 1px solid rgba(255,107,157,0.3); border-radius: 10px; font-size: 0.65rem; color: #666; cursor: pointer; transition: all 0.3s; }
+        .status-btn:hover, .status-btn.active { background: rgba(255,107,157,0.2); border-color: #FF6B9D; color: #FF6B9D; }
+        .outfit-selector { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; background: rgba(255,255,255,0.95); padding: 5px 10px; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 20; align-items: center; }
+        .outfit-selector span { font-size: 0.7rem; color: #666; }
+        .outfit-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: all 0.3s; }
+        .outfit-btn:hover, .outfit-btn.active { transform: scale(1.15); border-color: #FF6B9D; }
+        .outfit-btn.blue { background: linear-gradient(135deg, #6BA3FF, #4A8AE8); }
+        .outfit-btn.pink { background: linear-gradient(135deg, #FF6B9D, #E84A7F); }
+        .outfit-btn.green { background: linear-gradient(135deg, #81C784, #66BB6A); }
+        .outfit-btn.purple { background: linear-gradient(135deg, #BA68C8, #AB47BC); }
+        .outfit-btn.orange { background: linear-gradient(135deg, #FFB74D, #FFA726); }
+        .xinxin-area { position: absolute; bottom: 130px; right: 25px; display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 25; }
+        .xinxin-agent { position: relative; width: 55px; height: 55px; cursor: pointer; transition: transform 0.3s; }
+        .xinxin-agent:hover { transform: scale(1.1); }
+        .xinxin-body { width: 100%; height: 100%; animation: heartbeat 1.5s ease-in-out infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.15); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+        .pink-heart { position: relative; width: 40px; height: 40px; background: linear-gradient(135deg, #FF6B9D 0%, #FF8A80 50%, #FF6B9D 100%); transform: rotate(-45deg); left: 50%; top: 50%; margin-left: -20px; margin-top: -20px; border-radius: 5px 5px 0 0; box-shadow: inset 0 -8px 15px rgba(255,255,255,0.3), 0 0 12px rgba(255,107,157,0.5); }
+        .pink-heart::before, .pink-heart::after { content: ''; position: absolute; width: 40px; height: 40px; background: inherit; border-radius: 50%; }
+        .pink-heart::before { top: -20px; left: 0; }
+        .pink-heart::after { top: 0; left: 20px; }
+        .xinxin-face { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 5; }
+        .xinxin-eyes { display: flex; gap: 10px; margin-bottom: 2px; }
+        .xinxin-eye { width: 3px; height: 3px; background: #333; border-radius: 50%; animation: look 3s ease-in-out infinite; }
+        @keyframes look { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-2px); } 70% { transform: translateX(2px); } }
+        .xinxin-smile { width: 8px; height: 3px; border-top: 2px solid #E57373; border-radius: 0 0 6px 6px; margin: 0 auto; }
+        .xinxin-hands { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 28px; }
+        .xinxin-hand { width: 6px; height: 6px; background: #FF6B9D; border-radius: 50%; animation: wave 1s ease-in-out infinite; }
+        .xinxin-hand:last-child { animation-delay: 0.5s; }
+        @keyframes wave { 0%, 100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(-2px) rotate(10deg); } }
+        .xinxin-panel { background: rgba(255,255,255,0.98); border-radius: 16px; padding: 12px; max-width: 240px; box-shadow: 0 5px 25px rgba(0,0,0,0.15); border: 2px solid rgba(255,107,157,0.3); }
+        .xinxin-panel-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #FFE4E1; }
+        .xinxin-panel-avatar { font-size: 1.2rem; }
+        .xinxin-panel-name { font-weight: bold; color: #FF6B9D; font-size: 0.85rem; }
+        .xinxin-panel-desc { font-size: 0.6rem; color: #999; }
+        .xinxin-message { background: #FFF8F8; padding: 8px 10px; border-radius: 10px; font-size: 0.75rem; color: #555; line-height: 1.4; margin-bottom: 10px; border-left: 3px solid #FF6B9D; }
+        .xinxin-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+        .xinxin-action-btn { padding: 4px 8px; background: linear-gradient(135deg, #FFF0F5, #FFE4E1); border: 1px solid rgba(255,107,157,0.3); border-radius: 10px; font-size: 0.65rem; color: #FF6B9D; cursor: pointer; transition: all 0.3s; }
+        .xinxin-action-btn:hover { background: #FF6B9D; color: white; transform: scale(1.05); }
+        .xinxin-cards-section { background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); margin-bottom: 25px; }
+        .section-header { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; }
+        .section-title { font-size: 1.3rem; color: #333; font-weight: bold; }
+        .section-badge { background: linear-gradient(135deg, #FF6B9D, #FF8A80); color: white; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; }
+        .card-nav { display: flex; justify-content: center; gap: 8px; margin-bottom: 15px; }
+        .nav-dot { width: 10px; height: 10px; border-radius: 50%; background: #E0E0E0; cursor: pointer; transition: all 0.3s; }
+        .nav-dot.active { background: #FF6B9D; transform: scale(1.2); }
+        .cards-container { position: relative; height: 280px; overflow: hidden; }
+        .cards-wrapper { display: flex; transition: transform 0.5s ease; height: 100%; }
+        .feature-card { min-width: 100%; padding: 20px; background: linear-gradient(135deg, #FFF8F0, #FFF0F5); border-radius: 18px; border: 2px solid rgba(255,107,157,0.2); height: 100%; overflow-y: auto; }
+        .card-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .card-title { font-size: 1.1rem; color: #333; font-weight: bold; margin-bottom: 8px; }
+        .card-description { color: #666; line-height: 1.6; font-size: 0.9rem; }
+        .feature-list { list-style: none; margin: 12px 0; }
+        .feature-list li { padding: 6px 0; padding-left: 20px; position: relative; color: #555; font-size: 0.85rem; }
+        .feature-list li::before { content: '💗'; position: absolute; left: 0; font-size: 0.7rem; }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .card-tag { background: rgba(255,107,157,0.15); color: #FF6B9D; padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; }
+        .interaction-area { background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .interaction-title { text-align: center; font-size: 1.1rem; color: #333; margin-bottom: 15px; }
+        .action-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+        .action-button { padding: 12px 24px; border: none; border-radius: 22px; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 6px; }
+        .action-button:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
+        .action-button.poke { background: linear-gradient(135deg, #FF6B9D, #FF8A80); color: white; }
+        .action-button.heart { background: linear-gradient(135deg, #FF4081, #E91E63); color: white; }
+        .action-button.move { background: linear-gradient(135deg, #00BCD4, #03A9F4); color: white; }
+        .action-button.note { background: linear-gradient(135deg, #7C4DFF, #536DFE); color: white; }
+        .messages-area { background: #F8F9FA; border-radius: 18px; padding: 15px; max-height: 180px; overflow-y: auto; }
+        .message-bubble { padding: 10px 14px; margin-bottom: 8px; border-radius: 12px; font-size: 0.85rem; animation: slideUp 0.3s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .message-bubble.system { background: rgba(255,107,157,0.15); color: #555; }
+        .message-bubble.xinxin { background: rgba(124,77,255,0.15); color: #555; border-left: 3px solid #7C4DFF; }
+        .effects-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
+        .floating-item { position: absolute; animation: floatUp 2s ease-out forwards; font-size: 1.8rem; }
+        @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-120px) scale(0.5); } }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 300; }
+        .modal-overlay.show { display: flex; }
+        .modal-box { background: white; border-radius: 22px; padding: 25px; max-width: 380px; width: 90%; }
+        .modal-header { text-align: center; font-size: 1.2rem; color: #333; margin-bottom: 15px; }
+        .modal-textarea { width: 100%; padding: 12px; border: 2px solid #FFE4E1; border-radius: 12px; resize: none; height: 100px; font-size: 0.95rem; font-family: inherit; background: #FFF8F8; }
+        .modal-textarea:focus { outline: none; border-color: #FF6B9D; }
+        .modal-buttons { display: flex; gap: 10px; margin-top: 15px; }
+        .modal-btn { flex: 1; padding: 10px; border: none; border-radius: 12px; font-size: 0.95rem; cursor: pointer; transition: all 0.3s; }
+        .modal-btn.cancel { background: #F0F0F0; color: #666; }
+        .modal-btn.submit { background: linear-gradient(135deg, #FF6B9D, #FF8A80); color: white; }
+        @media (max-width: 768px) { .room-scene { height: 500px; } .characters-area { gap: 12px; } .xinxin-panel { max-width: 200px; padding: 10px; } .xinxin-message { font-size: 0.75rem; } .cards-container { height: 320px; } .action-button { padding: 10px 16px; font-size: 0.85rem; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">💗</span>
+            <span class="header-title">心动空间</span>
+        </div>
+        <div class="header-right">
+            <div class="days-counter"><span>在一起</span><strong id="daysCount">365</strong><span>天</span></div>
+            <div class="qq-badge"><span>🐧</span><span>QQ 已登录</span></div>
+        </div>
+    </header>
+    <div class="main-container">
+        <div class="slogan">💕 异地的每一天每一刻都在一起 💕</div>
+        <div class="room-scene" id="roomScene">
+            <div class="room-wall"></div>
+            <div class="window"></div>
+            <div class="curtain left"></div>
+            <div class="curtain right"></div>
+            <div class="floor"><div class="floor-pattern"></div></div>
+            <div class="rug"></div>
+            <div class="decoration photo-frame">📷</div>
+            <div class="decoration plant">🪴</div>
+            <div class="decoration bookshelf">📚</div>
+            <div class="decoration lamp">💡</div>
+            <div class="room-name-edit"><div class="room-name">🏠 我们的温馨小窝</div></div>
+            <div class="characters-area">
+                <div class="character" id="boyCharacter">
+                    <div class="status-bubble" id="boyBubble">想你了～</div>
+                    <div class="character-body">
+                        <div class="char-head">
+                            <div class="char-hair boy"></div>
+                            <div class="char-eyes"><div class="char-eye"></div><div class="char-eye"></div></div>
+                            <div class="char-mouth"></div>
+                            <div class="char-blush left"></div><div class="char-blush right"></div>
+                        </div>
+                        <div class="char-torso char-outfit blue" id="boyOutfit"></div>
+                        <div class="char-hand left"></div><div class="char-hand right"></div>
+                        <div class="char-feet"><div class="char-foot"></div><div class="char-foot"></div></div>
+                    </div>
+                    <div class="status-selector">
+                        <div class="status-btn active" onclick="setStatus('boy','💭 在想你',this)">在想你</div>
+                        <div class="status-btn" onclick="setStatus('boy','📚 学习ing',this)">学习</div>
+                        <div class="status-btn" onclick="setStatus('boy','💼 工作',this)">工作</div>
+                        <div class="status-btn" onclick="setStatus('boy','🎮 游戏',this)">游戏</div>
+                        <div class="status-btn" onclick="setStatus('boy','😴 休息',this)">休息</div>
+                    </div>
+                </div>
+                <div class="character" id="girlCharacter">
+                    <div class="status-bubble" id="girlBubble">❤️</div>
+                    <div class="character-body">
+                        <div class="char-head">
+                            <div class="char-hair girl"></div>
+                            <div class="char-eyes"><div class="char-eye"></div><div class="char-eye"></div></div>
+                            <div class="char-mouth"></div>
+                            <div class="char-blush left"></div><div class="char-blush right"></div>
+                        </div>
+                        <div class="char-torso char-outfit pink" id="girlOutfit"></div>
+                        <div class="char-hand left"></div><div class="char-hand right"></div>
+                        <div class="char-feet"><div class="char-foot"></div><div class="char-foot"></div></div>
+                    </div>
+                    <div class="status-selector">
+                        <div class="status-btn active" onclick="setStatus('girl','💭 在想你',this)">在想你</div>
+                        <div class="status-btn" onclick="setStatus('girl','📚 学习ing',this)">学习</div>
+                        <div class="status-btn" onclick="setStatus('girl','💼 工作',this)">工作</div>
+                        <div class="status-btn" onclick="setStatus('girl','🎮 游戏',this)">游戏</div>
+                        <div class="status-btn" onclick="setStatus('girl','😴 休息',this)">休息</div>
+                    </div>
+                </div>
+            </div>
+            <div class="xinxin-area">
+                <div class="xinxin-agent" onclick="xinxinSpeak()">
+                    <div class="xinxin-body">
+                        <div class="pink-heart"></div>
+                        <div class="xinxin-face">
+                            <div class="xinxin-eyes"><div class="xinxin-eye"></div><div class="xinxin-eye"></div></div>
+                            <div class="xinxin-smile"></div>
+                        </div>
+                        <div class="xinxin-hands"><div class="xinxin-hand"></div><div class="xinxin-hand"></div></div>
+                    </div>
+                </div>
+                <div class="xinxin-panel">
+                    <div class="xinxin-panel-header">
+                        <span class="xinxin-panel-avatar">💗</span>
+                        <div><div class="xinxin-panel-name">心心</div><div class="xinxin-panel-desc">你的AI恋爱助手</div></div>
+                    </div>
+                    <div class="xinxin-message" id="xinxinMessage">对方刚刚在和朋友吃饭，现在在学习，心情很好。对方正在学习中的状态，现在找她可能会被骂哦 😅</div>
+                    <div class="xinxin-actions">
+                        <button class="xinxin-action-btn" onclick="xinxinAction('mood')">心情怎样</button>
+                        <button class="xinxin-action-btn" onclick="xinxinAction('doing')">在干嘛</button>
+                        <button class="xinxin-action-btn" onclick="xinxinAction('body')">身体好吗</button>
+                        <button class="xinxin-action-btn" onclick="xinxinAction('schedule')">日程</button>
+                        <button class="xinxin-action-btn" onclick="xinxinAction('anniversary')">纪念日</button>
+                        <button class="xinxin-action-btn" onclick="xinxinAction('love')">喜好</button>
+                    </div>
+                </div>
+            </div>
+            <div class="outfit-selector">
+                <span>换装：</span>
+                <button class="outfit-btn blue" onclick="changeOutfit('girl','blue')"></button>
+                <button class="outfit-btn pink active" onclick="changeOutfit('girl','pink')"></button>
+                <button class="outfit-btn green" onclick="changeOutfit('girl','green')"></button>
+                <button class="outfit-btn purple" onclick="changeOutfit('girl','purple')"></button>
+                <button class="outfit-btn orange" onclick="changeOutfit('girl','orange')"></button>
+            </div>
+        </div>
+        <div class="xinxin-cards-section">
+            <div class="section-header"><span class="section-title">💗 心心能做什么</span><span class="section-badge">AI恋爱助手</span></div>
+            <div class="card-nav" id="cardNav">
+                <div class="nav-dot active" onclick="goToCard(0)"></div>
+                <div class="nav-dot" onclick="goToCard(1)"></div>
+                <div class="nav-dot" onclick="goToCard(2)"></div>
+                <div class="nav-dot" onclick="goToCard(3)"></div>
+            </div>
+            <div class="cards-container">
+                <div class="cards-wrapper" id="cardsWrapper">
+                    <div class="feature-card">
+                        <div class="card-icon">🔍</div>
+                        <div class="card-title">状态感知</div>
+                        <div class="card-description">心心会默默关注对方的状态变化，自动判断并告诉你：</div>
+                        <ul class="feature-list">
+                            <li>TA 现在心情怎么样</li>
+                            <li>TA 正在做什么</li>
+                            <li>TA 的身体状况提醒</li>
+                            <li>TA 的日程安排</li>
+                        </ul>
+                        <div class="card-tags"><span class="card-tag">智能感知</span><span class="card-tag">实时更新</span></div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon">🎂</div>
+                        <div class="card-title">纪念日提醒</div>
+                        <div class="card-description">心心会记住所有重要的日子，提前提醒你：</div>
+                        <ul class="feature-list">
+                            <li>在一起纪念日倒计时</li>
+                            <li>第一次约会/视频</li>
+                            <li>对方的生日</li>
+                            <li>每月"我们的一天"</li>
+                        </ul>
+                        <div class="card-tags"><span class="card-tag">自动记录</span><span class="card-tag">QQ推送</span></div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon">📸</div>
+                        <div class="card-title">回忆与喜好</div>
+                        <div class="card-description">心心会从聊天和照片中了解对方，建立喜好档案：</div>
+                        <ul class="feature-list">
+                            <li>分析聊天记录提取喜好</li>
+                            <li>记住喜欢的食物、颜色</li>
+                            <li>整理照片回忆</li>
+                            <li>发现独特的"梗"</li>
+                        </ul>
+                        <div class="card-tags"><span class="card-tag">NLP分析</span><span class="card-tag">喜好档案</span></div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon">🔔</div>
+                        <div class="card-title">暖心通知</div>
+                        <div class="card-description">心心会在合适的时候，通过 QQ 发送温馨提醒：</div>
+                        <ul class="feature-list">
+                            <li>纪念日前一天预告</li>
+                            <li>心情不好时关心</li>
+                            <li>每天早安/晚安</li>
+                            <li>对方想你的信号</li>
+                        </ul>
+                        <div class="card-tags"><span class="card-tag">QQ机器人</span><span class="card-tag">主动推送</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="interaction-area">
+            <div class="interaction-title">✨ 和 TA 互动</div>
+            <div class="action-row">
+                <button class="action-button poke" onclick="pokeAction()">👋 戳戳 TA</button>
+                <button class="action-button heart" onclick="sendHeartAction()">💗 送心心</button>
+                <button class="action-button move" onclick="moveTogether()">🚶 一起走走</button>
+                <button class="action-button note" onclick="openNoteModal()">💌 写留言</button>
+            </div>
+            <div class="messages-area" id="messagesArea">
+                <div class="message-bubble system">💗 欢迎来到心动空间！心心会一直守护你们的爱情</div>
+            </div>
+        </div>
+    </div>
+    <div class="effects-layer" id="effectsLayer"></div>
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal-box">
+            <div class="modal-header">💌 写个暖心留言给 TA</div>
+            <textarea class="modal-textarea" id="noteInput" placeholder="想说点什么给 TA..."></textarea>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeNoteModal()">算了</button>
+                <button class="modal-btn submit" onclick="sendNoteAction()">发送 💕</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function updateAnniversary() {
+            const start = new Date(); start.setFullYear(start.getFullYear() - 1);
+            const days = Math.floor((new Date() - start) / (1000*60*60*24));
+            document.getElementById('daysCount').textContent = days;
+        }
+        updateAnniversary();
+        const statusBubbles = {
+            '💭 在想你': ['想你了～','好想见你！','在不在呀？'],
+            '📚 学习ing': ['学习中...','等下找你','在努力ing'],
+            '💼 工作': ['忙着呢～','开会ing','晚点聊'],
+            '🎮 游戏': ['等我打完！','嘿嘿好玩','一起玩吗？'],
+            '😴 休息': ['好累...','休息一下','困了']
+        };
+        function setStatus(who, status, btn) {
+            const bubble = who==='boy' ? document.getElementById('boyBubble') : document.getElementById('girlBubble');
+            const texts = statusBubbles[status] || ['...'];
+            bubble.textContent = texts[Math.floor(Math.random()*texts.length)];
+            bubble.classList.add('show');
+            setTimeout(() => bubble.classList.remove('show'), 3000);
+            btn.parentElement.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            addMessage('system', `💗 ${who==='boy'?'我':'TA'} 的状态：${status}`);
+        }
+        function changeOutfit(who, color) {
+            const outfit = who==='boy' ? document.getElementById('boyOutfit') : document.getElementById('girlOutfit');
+            outfit.className = 'char-torso char-outfit ' + color;
+            document.querySelectorAll('.outfit-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            addMessage('system', `💗 TA 换上了 ${['blue','pink','green','purple','orange'].indexOf(color)>-1?['蓝色','粉色','绿色','紫色','橙色'][['blue','pink','green','purple','orange'].indexOf(color)]:color} 衣服！`);
+        }
+        let isMoving = false;
+        function moveTogether() {
+            if (isMoving) return; isMoving = true;
+            const boy = document.getElementById('boyCharacter');
+            const girl = document.getElementById('girlCharacter');
+            boy.style.transform = 'translateX(25px)';
+            girl.style.transform = 'translateX(-25px)';
+            setTimeout(() => { boy.style.transform = 'translateX(0)'; girl.style.transform = 'translateX(0)'; isMoving = false; }, 1200);
+            addMessage('system', '🚶 你们一起在房间里散步～');
+            addMessage('xinxin', '💗 心心：看到你们走在一起，心心好开心呀！');
+        }
+        function pokeAction() {
+            const girl = document.getElementById('girlCharacter');
+            const bubble = document.getElementById('girlBubble');
+            girl.style.animation = 'shake 0.5s ease';
+            const responses = ['哎呦！','干嘛啦～','哈哈哈','被吓到！','讨厌～'];
+            bubble.textContent = responses[Math.floor(Math.random()*responses.length)];
+            bubble.classList.add('show');
+            setTimeout(() => bubble.classList.remove('show'), 2000);
+            addMessage('system', '👋 你戳了 TA 一下！');
+            addMessage('xinxin', '💗 心心：TA 被你戳醒了，看起来心情不错～');
+        }
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = '@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px) rotate(-5deg)} 75%{transform:translateX(8px) rotate(5deg)} }';
+        document.head.appendChild(shakeStyle);
+        function sendHeartAction() {
+            const girl = document.getElementById('girlCharacter');
+            const bubble = document.getElementById('girlBubble');
+            const rect = girl.getBoundingClientRect();
+            const effects = document.getElementById('effectsLayer');
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-item';
+                    heart.textContent = ['💗','💕','💖','💗','❤️'][i];
+                    heart.style.left = rect.left + Math.random()*rect.width + 'px';
+                    heart.style.top = rect.top + 'px';
+                    effects.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i*100);
+            }
+            const responses = ['收到啦！','好甜～','爱你！','💕💕💕','我也想你！'];
+            bubble.textContent = responses[Math.floor(Math.random()*responses.length)];
+            bubble.classList.add('show');
+            setTimeout(() => bubble.classList.remove('show'), 3000);
+            addMessage('system', '💗 你送了 TA 一颗大大的心心！');
+            addMessage('xinxin', '💗 心心：太甜了！心心都要化了～ 💗');
+        }
+        const xinxinResponses = {
+            mood: '对方心情很好！今天TA看起来很开心 😊',
+            doing: '对方刚刚在和朋友吃饭，现在已经回去学习了，正在专心读书ing 📚',
+            body: '对方身体状况不错！不过昨晚睡得有点晚，今天记得提醒TA早点休息 🌙',
+            schedule: '今天下午3点有个会议，晚上可以约个视频通话 📅',
+            anniversary: '还有3天就是你们的一周年纪念日！心心已经准备好惊喜方案啦 🎂',
+            love: '心心发现TA最近对甜食特别感兴趣，可以下次约会带TA去吃甜品店 🍰'
+        };
+        function xinxinAction(type) {
+            const msgEl = document.getElementById('xinxinMessage');
+            msgEl.style.animation = 'none'; msgEl.offsetHeight; msgEl.style.animation = 'slideUp 0.3s ease';
+            msgEl.textContent = xinxinResponses[type];
+            addMessage('xinxin', '💗 心心：' + xinxinResponses[type]);
+        }
+        function xinxinSpeak() {
+            const phrases = ['💗 心心在这里守护你们的爱情！','🌟 TA 现在心情不错哦～','📅 提醒：明天是个特别的日子！','💕 你们今天互动了 3 次～','🌙 TA 可能要睡了，记得说晚安～'];
+            document.getElementById('xinxinMessage').textContent = phrases[Math.floor(Math.random()*phrases.length)];
+        }
+        let currentCard = 0;
+        function goToCard(index) {
+            currentCard = index;
+            document.getElementById('cardsWrapper').style.transform = `translateX(-${index*100}%)`;
+            document.querySelectorAll('.nav-dot').forEach((dot,i) => dot.classList.toggle('active',i===index));
+        }
+        setInterval(() => { currentCard = (currentCard+1)%4; goToCard(currentCard); }, 5000);
+        function openNoteModal() { document.getElementById('noteModal').classList.add('show'); document.getElementById('noteInput').focus(); }
+        function closeNoteModal() { document.getElementById('noteModal').classList.remove('show'); document.getElementById('noteInput').value = ''; }
+        function sendNoteAction() {
+            const text = document.getElementById('noteInput').value.trim();
+            if (text) { addMessage('system', `💌 你留言：「${text}」`); addMessage('xinxin', '💗 心心帮你把留言送到啦～ TA 看到会很开心的！'); }
+            closeNoteModal();
+        }
+        function addMessage(type, text) {
+            const area = document.getElementById('messagesArea');
+            const msg = document.createElement('div');
+            msg.className = 'message-bubble ' + type;
+            msg.textContent = text;
+            area.insertBefore(msg, area.firstChild);
+            while (area.children.length > 10) area.removeChild(area.lastChild);
+        }
+        document.addEventListener('keydown', e => { if(e.key==='Escape') closeNoteModal(); if(e.key==='Enter' && document.getElementById('noteModal').classList.contains('show')) sendNoteAction(); });
+        setTimeout(() => addMessage('xinxin', '💗 心心上线啦！点击按钮问问心心，TA在干什么～'), 1500);
+    </script>
+</body>
+</html>
