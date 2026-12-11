@@ -1,0 +1,91 @@
+title = "Donna Li"
+baseURL = "https://ljhjhy.github.io/"
+
+# This is what goes in <html lang="">
+locale = "zh-cn"
+
+# Only keep Chinese language
+defaultContentLanguage = "zh-cn"
+
+# Enable emojis globally
+enableEmoji = true
+ignoreErrors = ["additional-script-loading-error"]
+
+theme = "hugo-blog-awesome"
+
+[services]
+  [services.googleAnalytics]
+    id = ""
+  [services.disqus]
+    shortname = ""
+
+# set markup.highlight.noClasses=false to enable code highlight
+[markup]
+  [markup.highlight]
+    noClasses = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2 # ToC starts from H2
+    endLevel = 4   # ToC ends at H4
+    ordered = false
+
+############################## Chinese language ################################
+[Languages.zh-cn]
+  label = "中文"
+  locale = "zh-cn"
+  contentDir = "content"
+  weight = 1
+
+  [Languages.zh-cn.menu]
+  [[Languages.zh-cn.menu.main]]
+    pageRef = "/"
+    name = "首页"
+    url = "/"
+    weight = 10
+  [[Languages.zh-cn.menu.main]]
+    pageRef = "posts"
+    name = "文章"
+    url = "/posts/"
+    weight = 20
+  [[Languages.zh-cn.menu.main]]
+    pageRef = "pages/about"
+    name = "关于"
+    url = "/about/"
+    weight = 30
+
+[Languages.zh-cn.params]
+  sitename = "Donna Li"
+  defaultColor = "auto" # 可选: dark, light, auto
+  description = "Donna Li 的个人网站与博客"
+  mainSections = ["posts"]
+  toc = true
+  tocOpen = false
+  goToTop = true
+  dateFormat = "2006年01月02日"
+  rssFeedDescription = "summary"
+
+[Languages.zh-cn.params.author]
+  avatar = "avatar.jpg" # 位于 assets/avatar.jpg
+  intro = "Donna Li"
+  name = "Donna Li"
+  description = "欢迎来到我的个人空间，记录思考、学习与生活。"
+
+[Languages.zh-cn.params.webmanifest]
+  name = "Donna Li"
+  short_name = "Donna Li"
+  start_url = "/"
+  theme_color = "#434648"
+  background_color = "#fff"
+  display = "standalone"
+
+[params.browserconfig]
+  TileColor = "#2d89ef"
+
+[[params.socialIcons]]
+name = "github"
+url = "https://github.com/ljhjhy"
+
+[[params.socialIcons]]
+name = "Rss"
+url = "/index.xml"
