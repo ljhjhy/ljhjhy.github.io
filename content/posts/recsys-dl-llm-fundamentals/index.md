@@ -5,7 +5,7 @@ author: "Donna Li"
 description: "系统梳理深度学习（Dropout、BN/LN、CNN、SGD/Adam 优化器、Embedding）、逻辑回归梯度推导、推荐系统核心八股与大模型 Tokenizer 原理。"
 math: true
 tags:
-  - Code
+  - AI
 ---
 
 整理了深度学习、推荐系统与大模型方向的高频基础知识点，包含直觉理解、公式推导与面试速记版总结。
