@@ -4,6 +4,9 @@ date: 2026-12-11T12:00:00+08:00
 author: "Donna Li"
 description: "我的新个人网站上线了，记录建站与未来写作计划。"
 isStarred: true
+tags:
+  - Lifestyle
+  - 创作
 ---
 
 欢迎来到我的新个人网站！这里使用 [Hugo](https://gohugo.io/) 与极简风格的 [Hugo Blog Awesome](https://github.com/hugo-sid/hugo-blog-awesome) 主题搭建，支持浅色与深色模式切换。

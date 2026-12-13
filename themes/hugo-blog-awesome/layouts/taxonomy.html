@@ -1,0 +1,47 @@
+{{- define "main" -}}
+<div class="wrapper list-page tags-page">
+    <header class="header">
+        <h1 class="header-title center">{{ .Title }}</h1>
+    </header>
+    <main class="page-content" aria-label="Content">
+        {{- $preset := .Site.Params.presetTags | default slice -}}
+        {{- $seen := dict -}}
+        <div class="tags-list">
+            {{- range $preset -}}
+                {{- $label := . -}}
+                {{- $labelLower := lower $label -}}
+                {{- $matched := false -}}
+                {{- range $.Pages -}}
+                    {{- if or (eq (lower .LinkTitle) $labelLower) (eq (lower .Data.Term) $labelLower) -}}
+                        {{- $matched = . -}}
+                    {{- end -}}
+                {{- end -}}
+                {{- $count := 0 -}}
+                {{- $href := printf "/tags/%s/" ($label | urlize) | relURL -}}
+                {{- with $matched -}}
+                    {{- $count = len .Pages -}}
+                    {{- $href = .RelPermalink -}}
+                    {{- $seen = merge $seen (dict (lower .Data.Term) true) -}}
+                    {{- $seen = merge $seen (dict (lower .LinkTitle) true) -}}
+                {{- end -}}
+                {{- $seen = merge $seen (dict $labelLower true) -}}
+                <a class="tag-card{{ if eq $count 0 }} is-empty{{ end }}" href="{{ $href }}">
+                    <span class="tag-name">{{ $label }}</span>
+                    <span class="tag-count">{{ $count }}</span>
+                </a>
+            {{- end -}}
+
+            {{- range .Data.Terms.Alphabetical -}}
+                {{- $termLower := lower .Name -}}
+                {{- $titleLower := lower .Page.LinkTitle -}}
+                {{- if and (not (index $seen $termLower)) (not (index $seen $titleLower)) -}}
+                <a class="tag-card" href="{{ .Page.RelPermalink }}">
+                    <span class="tag-name">{{ .Page.LinkTitle }}</span>
+                    <span class="tag-count">{{ .Count }}</span>
+                </a>
+                {{- end -}}
+            {{- end -}}
+        </div>
+    </main>
+</div>
+{{- end -}}

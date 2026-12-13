@@ -11,6 +11,13 @@
                     <time datetime="{{ $ISO_time }}" itemprop="datePublished"> {{ .Format $configDateFormat }} </time>
                 </div>
                 {{ end }}
+                {{ with .GetTerms "tags" }}
+                <div class="post-tags">
+                    {{ range . }}
+                    <a class="post-tag" href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a>
+                    {{ end }}
+                </div>
+                {{ end }}
             </header>
             {{ partial "toc.html" .}}
             <div class="page-content">
